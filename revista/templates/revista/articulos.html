@@ -1,0 +1,19 @@
+{% extends 'revista/base.html' %}
+
+{% block title %}Lista de Artículos{% endblock %}
+
+{% block content %}
+<h2>Artículos</h2>
+
+{% for articulo in articulos %}
+  <div class="card mb-3">
+    <div class="card-body">
+      <h5 class="card-title">{{ articulo.titulo }}</h5>
+      <p class="card-text">{{ articulo.contenido|truncatewords:30 }}</p>
+      <a href="{% url 'detalle_articulo' articulo.id %}" class="btn btn-info">Leer más</a>
+    </div>
+  </div>
+{% empty %}
+  <p>No hay artículos publicados.</p>
+{% endfor %}
+{% endblock %}

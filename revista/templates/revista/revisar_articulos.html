@@ -1,0 +1,24 @@
+{% extends 'revista/base.html' %}
+
+{% block title %}Revisar Artículos{% endblock %}
+
+{% block content %}
+<h2>Artículos pendientes de autorización</h2>
+
+{% for articulo in articulos %}
+  <div class="card mb-3">
+    <div class="card-body">
+      <h5 class="card-title">{{ articulo.titulo }}</h5>
+      <p class="card-text">{{ articulo.contenido }}</p>
+      <form method="post" style="display:inline;">
+        {% csrf_token %}
+        <input type="hidden" name="articulo_id" value="{{ articulo.id }}">
+        <button type="submit" name="accion" value="aprobar" class="btn btn-primary">Aprobar</button>
+        <button type="submit" name="accion" value="rechazar" class="btn btn-danger">Rechazar</button>
+      </form>
+    </div>
+  </div>
+{% empty %}
+  <p>No hay artículos pendientes.</p>
+{% endfor %}
+{% endblock %}

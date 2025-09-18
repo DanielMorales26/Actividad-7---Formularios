@@ -1,0 +1,39 @@
+{% extends 'revista/base.html' %}
+
+{% block title %}{{ articulo.titulo }}{% endblock %}
+
+{% block content %}
+<h2>{{ articulo.titulo }}</h2>
+
+<p>
+  <strong>Autor:</strong>
+  {% if articulo.autor %}
+    {{ articulo.autor.username }}
+  {% else %}
+    Anónimo
+  {% endif %}
+</p>
+
+<p><strong>Publicado el:</strong> {{ articulo.fecha_publicacion|date:"d/m/Y H:i" }}</p>
+
+<hr>
+
+<div>
+  {{ articulo.contenido }}
+</div>
+
+<hr>
+
+<h4>Comentarios</h4>
+{% if articulo.comentarios.exists %}
+  {% for comentario in articulo.comentarios.all %}
+    <div style="border:1px solid #ccc; padding:10px; margin-bottom:10px;">
+      <p><strong>{{ comentario.estudiante }}</strong> dijo:</p>
+      <p>{{ comentario.texto }}</p>
+      <small>{{ comentario.fecha|date:"d/m/Y H:i" }}</small>
+    </div>
+  {% endfor %}
+{% else %}
+  <p>No hay comentarios aún.</p>
+{% endif %}
+{% endblock %}

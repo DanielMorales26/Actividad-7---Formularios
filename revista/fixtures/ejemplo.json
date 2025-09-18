@@ -1,0 +1,41 @@
+[
+    {
+        "model": "revista.estudiantepublicador",
+        "pk": 1,
+        "fields": {
+            "nombre": "Carlos Pérez",
+            "carnet": "2021001",
+            "email": "carlos@example.com"
+        }
+    },
+    {
+        "model": "revista.estudianteautorizador",
+        "pk": 1,
+        "fields": {
+            "nombre": "María López",
+            "carnet": "2022001",
+            "email": "maria@example.com"
+        }
+    },
+    {
+        "model": "revista.articulo",
+        "pk": 1,
+        "fields": {
+            "titulo": "Avances en IA",
+            "contenido": "Artículo sobre IA.",
+            "fecha_publicacion": "2025-09-16",
+            "autor": 1,
+            "autorizado_por": 1
+        }
+    },
+    {
+        "model": "revista.comentario",
+        "pk": 1,
+        "fields": {
+            "articulo": 1,
+            "estudiante": "Ana Gómez",
+            "texto": "Muy interesante.",
+            "fecha": "2025-09-16T12:00:00Z"
+        }
+    }
+]

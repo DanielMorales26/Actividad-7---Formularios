@@ -1,0 +1,25 @@
+{% extends 'revista/base.html' %}
+
+{% block title %}Revista - Inicio{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2 class="mb-4">Últimos Artículos</h2>
+
+        {% if articulos %}
+            {% for articulo in articulos %}
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ articulo.titulo }}</h5>
+                        <p class="card-text">{{ articulo.contenido|truncatechars:200 }}</p>
+                        <a href="{% url 'detalle_articulo' articulo.id %}" class="btn btn-primary btn-sm">Leer más</a>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No hay artículos publicados todavía.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

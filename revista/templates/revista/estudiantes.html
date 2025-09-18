@@ -1,0 +1,14 @@
+{% extends "revista/base.html" %}
+
+{% block title %}Estudiantes{% endblock %}
+
+{% block content %}
+<h1>Estudiantes Publicadores</h1>
+<ul class="list-group">
+  {% for e in estudiantes %}
+    <li class="list-group-item">{{ e.nombre }} - {{ e.carnet }} - {{ e.email }}</li>
+  {% empty %}
+    <li class="list-group-item">No hay estudiantes.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
